@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Forecasting – AI Compendium</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../predictive-ml/time-series-search.html" rel="next">
+<link href="../predictive-ml/templatization.html" rel="prev">
+<link href="../images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-393e65ef92e33d6c5b6b866c7465d8b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-1c085d9959a9d63c07bc22bbc5b21954.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-393e65ef92e33d6c5b6b866c7465d8b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6ab13a816d65a4242bc290401b434957.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-534c3ef4e1452d19bd1a4ae563d4b109.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6ab13a816d65a4242bc290401b434957.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Search",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/logo.png" alt="AI Compendium" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">AI Compendium</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://blog.oricohen.com/"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/orico/www.mlcompendium.com"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Star on GitHub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../predictive-ml/intro.html">Predictive ML</a></li><li class="breadcrumb-item"><a href="../predictive-ml/forecasting.html"><span class="chapter-title">Forecasting</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI Compendium</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/thanks-page.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Thanks Page</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../business-problems/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Business Problems</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../business-problems/data-science.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Science</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../business-problems/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../data/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/datasets-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/feature-types.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feature Types</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/datasets/data-catalogs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Catalogs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/dataset-confidence.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dataset Confidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/datasets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/named-datasets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Named Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/datasets-outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/processing-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Processing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/distribution-transformation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Distribution Transformation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/normalization-and-scaling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Normalization &amp; Scaling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/processing/data-pipelines.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Pipelines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/feature-engineering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feature Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/annotation-and-disagreement.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Annotation &amp; Disagreement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/processing-outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/analytics-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/distribution.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/probability-and-statistics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability &amp; Statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/information-theory.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Information Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/analytics/data-analytics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Analytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/dependence-and-selection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dependence and Selection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/analytics-outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-science-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Science Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/multi-cpu-processing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multi CPU Processing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/sql.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">SQL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/lakes-and-warehouses.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Databases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/database-architecture-and-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Database Modeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-engineering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-architecture.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-platforms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/patterns.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Patterns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-quality.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Quality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-observability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Observability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-lineage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Lineage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-contract.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Contract</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-governance.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Governance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-mesh.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Mesh</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-product.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Product</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-strategy.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Strategy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-vision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Vision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-teams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Teams</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-kpis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data KPIs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-program-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Program Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-engineering-questions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Engineering Questions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering-outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../problem-framing/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem Framing</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/types-of-machine-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/multi-label-classification.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multi Label Classification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/weakly-supervised.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Weakly Supervised</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/label-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Label Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/semi-supervised.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Semi Supervised</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/active-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Active Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/online-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Online Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/n-shot-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">N-Shot Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/model-families.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Families</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../evals/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evals</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/evaluation-metrics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Evaluation Metrics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/validation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets Reliability &amp; Correctness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/training-strategies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Training Strategies</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/hyper-parameter-optimization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hyper Parameter Optimization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/data-and-model-tests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data &amp; Model Tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/benchmarking.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Benchmarking</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../predictive-ml/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Predictive ML</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/data-mining.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Mining</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/linear-separator-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Linear Separator Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/nearest-neighbors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nearest Neighbors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/regularization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regularization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/probabilistic-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probabilistic Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/regression.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/decision-trees.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Decision Trees</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/ensembles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ensembles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/genetic-algorithms-and-genetic-programming.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Genetic Algorithms &amp; Genetic Programming</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/learning-classifier-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Learning Classifier Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/clustering-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Clustering Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/dimensionality-reduction-methods.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dimensionality Reduction Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/anomaly-detection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Anomaly Detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/process-mining.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Mining</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/templatization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Log Parsing / Templatization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/forecasting.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Forecasting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/time-series-search.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time Series Search</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/fourier-transform.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fourier Transform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/digital-signal-processing-dsp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Digital Signal Processing (DSP)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/audio-basics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Audio Basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/audio-terminology.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Audio Terminology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/audio-feature-engineering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Audio Feature Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/audio-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Audio Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/graph-theory.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Graph Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/social-network-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Social Network Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../decision-intelligence/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decision Intelligence</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/design-of-experiments.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/doe-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DOE Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/factorial-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Factorial Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/hypothesis-testing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hypothesis Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/a-b-testing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A/B Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/multi-armed-bandits.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multi Armed Bandits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/contextual-bandits.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Contextual Bandits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/active-learning-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Active Learning Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/incremental-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Incremental Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/follow-the-regularized-leader.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Follow the regularized leader</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/reinforcement-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reinforcement Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/propensity-score-matching.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propensity Score Matching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/root-cause-effects-rce-rca.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Root Cause Effects (RCE/RCA)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../deep-learning/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Deep Learning</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/calculus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/game-theory.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Game Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Nets Basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-network-optimization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Network Optimization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-frameworks.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Frameworks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/autoencoders.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Autoencoders</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/convolutional-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Convolutional Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/recurrent-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Recurrent Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/attention.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Attention</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/transformers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transformers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/bayesian-neural-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Bayesian Neural Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/graph-neural-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Graph Neural Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/siamese-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Siamese Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/other-architectures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Other Architectures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/representations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Representations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/meta-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Meta Learning (AutoML)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-machine-vision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Machine Vision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-audio.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Audio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-tabular.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Tabular</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-time-series.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Time Series</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../language-ai/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Natural Language Processing (NLP)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/a-reality-check.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A Reality Check</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/foundation-nlp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Foundation NLP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/nlp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">NLP Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/name-matching.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Name Matching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/string-matching.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">String Matching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/tf-idf.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TF-IDF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/topics-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topics Modeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/tokenization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tokenization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/named-entity-recognition-ner.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Named Entity Recognition (NER)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/sentiment-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sentiment Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/question-answering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Question Answering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/summarization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Summarization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/language-detection-identification-generation-nld-nli-nlg.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Language Detection Identification Generation (NLD, NLI, NLG)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/search.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">SEARCH</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/intent-recognition.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Intent Recognition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/neural-nlp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Neural NLP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/language-embeddings.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Language Embeddings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/pretrained-language-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Pretrained Language Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/decoding-algorithms-for-nlp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Decoding Algorithms For NLP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/multi-language.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multi Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/augmentation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Augmentation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/knowledge-graphs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Knowledge Graphs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../generative-ai/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Generative AI</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/methods.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/diffusion-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Diffusion Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/large-language-models-llms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Large Language Models (LLMs)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/prompt.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prompt</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/rag.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">RAG</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/agents.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/research-reviewer-agents.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Research and Reviewer Agents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/speech.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Speech</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/vision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/mix-n-match.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mix N Match</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/genai-applications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">GenAI Applications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/chat-ui-ux.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chat UI/UX</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/chat-bots.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chat Bots</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/conversation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conversation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/generative-ai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gen AI Industry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../responsible-ai/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Responsible AI</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/calibration.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calibration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/interpretable-and-explainable-ai-xai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Interpretable &amp; Explainable AI (XAI)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/fairness-accountability-and-transparency.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fairness, Accountability, and Transparency</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/fairness-accountability-and-transparency-in-prompts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fairness, Accountability, and Transparency In Prompts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/unlearning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Unlearning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/federated-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Federated Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../ai-engineering/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI Engineering</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/definitions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Definitions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Intro</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Patterns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-teams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Teams</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-interview-questions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Interview Questions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/feature-stores-and-feature-pipelines.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feature Stores &amp; Feature Pipelines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/experiment-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ML Experiment Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-course.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Course</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/model-formats.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Formats</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-deployment.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Deployment</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/full-stack-and-ops.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-monitoring-and-alerts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ML Model Monitoring &amp; Alerts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/ai-as-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI As Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/ml-architecture.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ML Architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/humor.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Humor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/architecture/system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">System Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/architecture/development-concepts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Development Concepts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/architecture/algorithms-101.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Algorithms 101</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/architecture/problems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devsecops/tbd.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevSecOps Definitions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devsecops/tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevSecOps Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devsecops/concepts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevSecOps Concepts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/devops-strategy.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevOps Strategy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/literature.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Literature</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevOps Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/tutorials.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorials</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/continuous-integration.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuous Integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/docker.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Docker</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/kubernetes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kubernetes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/cloud-objects.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Cloud Objects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/key-value-db.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Key Value DB</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/api-gateway.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">API Gateway</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/infrastructure-as-code.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Infrastructure As code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/logs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Logs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/elk.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ELK</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/slo.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">SLO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../ai-product/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI Product</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/product-vision-and-strategy.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Product Vision &amp; Strategy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/ideation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ideation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/user-experience-design-ux.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">User Experience Design (UX)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/product-managers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Product / Program Managers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/product-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Product Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/product-management-resources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Product Management Resources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/business.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Business</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/expanding-your-data-science-skills.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Expanding Your Data Science Skills</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/data-science-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Science Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/project-and-program-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project &amp; Program Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/marketing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Marketing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/growth.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Growth</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/recommender-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Recommender Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/churn-prediction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Churn Prediction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/life-time-value-ltv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Life Time Value (LTV)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/survival-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Survival Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/fraud-detection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fraud Detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/propaganda-detection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propaganda Detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/drug-discovery.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Drug Discovery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/examples.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">NYC TAXI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/electronic-network-frequency-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Electronic Network Frequency Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/makeover.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">How the makeover was done</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/ops-makeover.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">How the makeover was done</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#time-series-components" id="toc-time-series-components" class="nav-link active" data-scroll-target="#time-series-components">Time Series Components</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a>
+  <ul class="collapse">
+  <li><a href="#data-transformations" id="toc-data-transformations" class="nav-link" data-scroll-target="#data-transformations">Data Transformations</a></li>
+  <li><a href="#stationary-time-series" id="toc-stationary-time-series" class="nav-link" data-scroll-target="#stationary-time-series">STATIONARY TIME SERIES</a></li>
+  <li><a href="#splitting-time-series-data" id="toc-splitting-time-series-data" class="nav-link" data-scroll-target="#splitting-time-series-data">SPLITTING TIME SERIES DATA</a></li>
+  <li><a href="#rolling-window-analysis" id="toc-rolling-window-analysis" class="nav-link" data-scroll-target="#rolling-window-analysis">Rolling window analysis</a></li>
+  <li><a href="#moving-average-window-deprecated-found-on-archive" id="toc-moving-average-window-deprecated-found-on-archive" class="nav-link" data-scroll-target="#moving-average-window-deprecated-found-on-archive">Moving average window (deprecated, found on archive)</a></li>
+  <li><a href="#weighted-window" id="toc-weighted-window" class="nav-link" data-scroll-target="#weighted-window">Weighted “window”</a></li>
+  <li><a href="#decomposition" id="toc-decomposition" class="nav-link" data-scroll-target="#decomposition">Decomposition</a></li>
+  <li><a href="#short-time-series" id="toc-short-time-series" class="nav-link" data-scroll-target="#short-time-series">SHORT TIME SERIES</a></li>
+  <li><a href="#forecasting-methods-deprecated-found-on-archive" id="toc-forecasting-methods-deprecated-found-on-archive" class="nav-link" data-scroll-target="#forecasting-methods-deprecated-found-on-archive">Forecasting methods (deprecated, found on archive)</a></li>
+  <li><a href="#evaluate-forecast-accuracy-deprecated-found-on-archive" id="toc-evaluate-forecast-accuracy-deprecated-found-on-archive" class="nav-link" data-scroll-target="#evaluate-forecast-accuracy-deprecated-found-on-archive">Evaluate forecast accuracy (deprecated, found on archive)</a></li>
+  <li><a href="#classification" id="toc-classification" class="nav-link" data-scroll-target="#classification">CLASSIFICATION</a></li>
+  <li><a href="#kalman-filters-in-matlab" id="toc-kalman-filters-in-matlab" class="nav-link" data-scroll-target="#kalman-filters-in-matlab">Kalman filters in matlab</a></li>
+  <li><a href="#ltsm-for-time-series" id="toc-ltsm-for-time-series" class="nav-link" data-scroll-target="#ltsm-for-time-series">LTSM for time series</a></li>
+  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools">TOOLS</a></li>
+  </ul></li>
+  <li><a href="#timeseries" id="toc-timeseries" class="nav-link" data-scroll-target="#timeseries">Timeseries</a></li>
+  <li><a href="#deprecated-links" id="toc-deprecated-links" class="nav-link" data-scroll-target="#deprecated-links">Deprecated links</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../predictive-ml/intro.html">Predictive ML</a></li><li class="breadcrumb-item"><a href="../predictive-ml/forecasting.html"><span class="chapter-title">Forecasting</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Forecasting</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="newsletter-top">
+<div class="newsletter-top-inner">
+<div class="newsletter-top-words">
+Everything new I write, by email
+</div>
+<form class="newsletter-form" method="post" action="https://app.kit.com/forms/10378660/subscriptions">
+<input class="newsletter-field" type="email" required="" autocomplete="email" name="email_address" placeholder="Your email address" aria-label="Your email address">
+<button class="newsletter-button" type="submit">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="book-page-header">
+<div class="book-page-header-inner">
+<div class="book-page-place">
+<div class="book-page-eyebrow">
+<a href="../predictive-ml/intro.html">Part V · Predictive ML</a>
+</div>
+<div class="book-chapter-position">
+Chapter 16 of 26
+</div>
+</div>
+<div class="book-page-title-row">
+<div class="book-chapter-number" aria-hidden="true">
+16
+</div>
+<section class="level1 book-page-title unnumbered unlisted">
+<h1 class="book-page-title unnumbered unlisted">Forecasting</h1>
+</section>
+</div>
+<div class="book-page-credits">
+<div class="book-byline">
+<img src="../images/ori-cohen.jpg" class="img-fluid" alt="Dr.&nbsp;Ori Cohen"><span class="book-byline-name">Dr.&nbsp;Ori Cohen</span>
+</div>
+<div class="book-chapter-download">
+<a href="forecasting.pdf" class="book-chapter-pdf">Download this chapter (PDF)</a>
+</div>
+</div>
+</div>
+</div>
+<div class="book-lede">
+<p>A time series is a sequence of measurements where the order matters, so predicting the next value means first understanding what the series is made of. The page starts with the components of a series, transforms, stationarity, splitting, and the windows used to smooth and weight it, then decomposition and short series. It then moves to forecasting methods and how to evaluate them, classification with DTW, Kalman filters, LSTMs, the tools, and finally Pandas manipulation.</p>
+</div>
+<p>The same notes are in <a href="../predictive-ml/anomaly-detection.html">Anomaly Detection</a>, <a href="../data/information-theory.html#time-series-entropy">Time series entropy</a>, and <a href="../predictive-ml/forecasting.html#timeseries">Timeseries</a>.</p>
+<p>The simplest baseline is a series that just wanders. MachineLearningMastery’s A Gentle Introduction to the Random Walk for Times Series Forecasting with Python is the <a href="https://machinelearningmastery.com/gentle-introduction-random-walk-times-series-forecasting-python/">Random walk</a> reference, and the figure below illustrates it.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-71b2444e4eb4.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh6.googleusercontent.com/EIjqJgNQyohogF9eaHNDSpOJHaXag5MgHLlShTtkSHRaEU0EitX_ZPMbVDE2cbHr02bzT46Io9sJH7EkeTTrW49KMbBbYe6Xh9yFp2Tq_0LA-CZdb7X0ZZNvMs0k4hj8epypkKft">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>Anything beyond a random walk has structure that can be pulled apart. The <a href="https://otexts.com/fpp2/decomposition.html#sec-forecasting-decomposition">Time series decomposition book</a> is section 6.8, Forecasting with decomposition, of Forecasting: Principles and Practice (2nd ed). <a href="https://machinelearningmastery.com/decompose-time-series-data-trend-seasonality/">Mastery on ts decomposition</a> is MachineLearningMastery’s How to Decompose Time Series Data into Trend and Seasonality.</p>
+<section id="time-series-components" class="level3">
+<h3 class="anchored" data-anchor-id="time-series-components"><a href="http://machinelearningmastery.com/time-series-forecasting/">Time Series Components</a></h3>
+<p>Decomposition needs names for the parts. The heading link is Jason Brownlee’s What Is Time Series Forecasting?, which argues that time series forecasting is an important and often neglected area of machine learning, neglected because the time component makes the problems harder to handle. It names four components:</p>
+<ol type="1">
+<li>Level. The baseline value for the series if it were a straight line.</li>
+<li>Trend. The optional and often linear increasing or decreasing behavior of the series over time.</li>
+<li>Seasonality. The optional repeating patterns or cycles of behavior over time.</li>
+<li>Noise. The optional variability in the observations that cannot be explained by the model.</li>
+</ol>
+<p>All time series have a level, most have noise, and the trend and seasonality are optional.</p>
+<p>With the components named, a series can be framed as supervised learning. Take a one step forecast using a window of “1” and a typical sample “time, measure1, measure2”. Linear/nonlinear classifiers predict a single output value, using the t-1 previous line, i.e., “measure1 t, measure 2 t, measure 1 t+1, measure 2 t+1 (as the class)”. Neural networks predict multiple output values, i.e., “measure1 t, measure 2 t, measure 1 t+1(class1), measure 2 t+1(class2)”.</p>
+<p>One-Step Forecast: This is where the next time step (t+1) is predicted.</p>
+<p>Multi-Step Forecast: This is where two or more future time steps are to be predicted.</p>
+<p>A multi-step forecast using a window of “1” and a typical sample “time, measure1” uses the current value input and labels it with the two future input labels: “measure1 t, measure1 t+1(class), measure1 t+2(class1)”.</p>
+<p>This article explains about ML Methods for Sequential Supervised Learning - Six methods that have been applied to solve sequential supervised learning problems:</p>
+<p>The same notes are in <a href="../predictive-ml/probabilistic-models.html#conditional-random-fields-crf">CONDITIONAL RANDOM FIELDS (CRF)</a> and <a href="../predictive-ml/probabilistic-models.html#markov-models--hidden-markov-model">MARKOV MODELS / HIDDEN MARKOV MODEL</a>.</p>
+<ol type="1">
+<li>sliding-window methods - converts a sequential supervised problem into a classical supervised problem</li>
+<li>recurrent sliding windows</li>
+<li>hidden Markov models</li>
+<li>maximum entropy Markov models</li>
+<li>input-output Markov models</li>
+<li>conditional random fields</li>
+<li>graph transformer networks</li>
+</ol>
+<p>The article is the Oregon State University paper at <a href="http://web.engr.oregonstate.edu/~tgd/publications/mlsd-ssspr.pdf">http://web.engr.oregonstate.edu/~tgd/publications/mlsd-ssspr.pdf</a>, which formalizes the principal learning tasks for sequential data and describes the methods developed for them.</p>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"></h2>
+<section id="data-transformations" class="level3">
+<h3 class="anchored" data-anchor-id="data-transformations"><a href="https://otexts.com/fpp2/toolbox.html#sec-transformations">Data Transformations</a></h3>
+<p>Before any of those methods, the raw series is often transformed. The forecasting textbook section in the heading covers the Log and Box cox transforms, the Back transform that returns forecasts to the original scale, Calendrical adjustments, and Inflation adjustment.</p>
+<p>Transforming time series data to tabular (in order to use tabular based approach) is covered at <a href="https://towardsdatascience.com/approaching-time-series-with-a-tree-based-model-87c6d1fb6603">https://towardsdatascience.com/approaching-time-series-with-a-tree-based-model-87c6d1fb6603</a>.</p>
+</section>
+<section id="stationary-time-series" class="level3">
+<h3 class="anchored" data-anchor-id="stationary-time-series">STATIONARY TIME SERIES</h3>
+<p>Most classical models assume the transformed series is stationary. <a href="https://machinelearningmastery.com/time-series-data-stationary-python/">What is?</a> A time series without a trend or seasonality, in other words non-stationary has a trend or seasonality</p>
+<p>There are ways to <a href="https://machinelearningmastery.com/difference-time-series-dataset-python/">remove the trend and seasonality</a>, i.e., take the difference between time points. The steps are:</p>
+<ol type="1">
+<li>T+1 - T</li>
+<li>Bigger lag to support seasonal changes</li>
+<li>pandas.diff()</li>
+<li>Plot a histogram, plot a log(X) as well.</li>
+<li>Test for the unit root null hypothesis - i.e., use the Augmented dickey fuller test to determine if two samples originate in a stationary or a non-stationary (seasonal/trend) time series</li>
+</ol>
+<p>Shay on stationary time series, AR, ARMA used to be linked here; the address no longer opens and is kept at the end of the page.</p>
+<p>For a decomposition that handles seasonality robustly, (amazing) <a href="https://otexts.com/fpp2/stl.html">STL</a> and more.</p>
+</section>
+<section id="splitting-time-series-data" class="level3">
+<h3 class="anchored" data-anchor-id="splitting-time-series-data">SPLITTING TIME SERIES DATA</h3>
+<p>A stationary series still cannot be split at random, because the future must not leak into training. SK-lego With a gap is the splitter for that; its old page is kept at the end. It is now with even timeseries split by group, as Tomer Gabay’s A highly anticipated Time Series Cross-validator is finally here explains: unevenly spread Time Series data is no longer a problem for cross-validation. <a href="https://towardsdatascience.com/a-highly-anticipated-time-series-cross-validator-is-finally-here-7dc99f672736">https://towardsdatascience.com/a-highly-anticipated-time-series-cross-validator-is-finally-here-7dc99f672736</a></p>
+</section>
+<section id="rolling-window-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="rolling-window-analysis"><a href="https://link.springer.com/chapter/10.1007%2F978-0-387-32348-0_9">Rolling window analysis</a></h3>
+<p>Splitting asks whether a model generalizes forward in time; a rolling window asks whether its parameters stay the same over time. The chapter in the heading puts it this way:</p>
+<p>“compute parameter estimates over a rolling window of a fixed size through the sample. If the parameters are truly constant over the entire sample, then the estimates over the rolling windows should not be too different. If the parameters change at some point during the sample, then the rolling estimates should capture this instability”</p>
+</section>
+<section id="moving-average-window-deprecated-found-on-archive" class="level3">
+<h3 class="anchored" data-anchor-id="moving-average-window-deprecated-found-on-archive"><a href="https://web.archive.org/web/20220616145155/https://www.otexts.org/fpp/6/2">Moving average window</a> (deprecated, found on archive)</h3>
+<p>A window can also smooth the series itself. The moving average is used to estimate the trend cycle. The window size is a choice, 3-5-7-9? If its too large its going to flatten the curve, too low its going to be similar to the actual curve. There is also the two tier moving average, first 4 then 2 on the resulted moving average.</p>
+<p><a href="https://www.youtube.com/watch?v=_YXoRTQQI3U">Visual example</a> of ARIMA algorithm - captures the time series trend or forecast.</p>
+</section>
+<section id="weighted-window" class="level3">
+<h3 class="anchored" data-anchor-id="weighted-window">Weighted “window”</h3>
+<p>A plain moving average weights every point in the window equally; a weighted window lets older points count less. The tool here is 1, scikit-lego with a decay estimator, whose page is kept at the end. The figure shows the decay.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-c7749fe7f90f.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh5.googleusercontent.com/LKgjfaw-oOaNI7with2FnVnDSoR2LXpzN2boi3cM29HsfzELrpk6FTId0nZj1JnnTI79SBnQgLlM10Awyz7eFC8jEEaUMtax-BowEK3QFKyJEv3P-LnCrrNP9CdSxii1u2d_GEl9">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="decomposition" class="level3">
+<h3 class="anchored" data-anchor-id="decomposition">Decomposition</h3>
+<p>Smoothing extracts the trend; seasonality needs its own basis. Creating curves to explain a complex seasonal fit is the scikit-lego repeating basis function approach, whose page is kept at the end. The two figures show the curves and the fit.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-5f3d766110b9.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh6.googleusercontent.com/dnGmy5HVE3eGuaObKDMwyoabjNYBFQX_qXgoppg2hCIRHPttAYPVXCDl5qEIVmoMQk-74JGr_ol58rv-ScpTEC7bQgn8nEI2cjFj0a74qZLS47sNQQXEeHzLb0XGylhsa-uilNgs">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-3c78cf25bcb4.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh6.googleusercontent.com/8iRS-_lbtCP1bVVwihykUC_Kw3LlzoyrAWika8cvNQ2UTw3bUZXqbmz7vb4N5GYgl9ne2QnDlJKU1pb9OwtFRqiAVB-XYmV7dchKF0kib0Mqe2AAHmMeCEyJxjzjPXcUuoK6T3pI">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="short-time-series" class="level3">
+<h3 class="anchored" data-anchor-id="short-time-series">SHORT TIME SERIES</h3>
+<p>All of the above assumes enough history, and many real series are short. <a href="https://robjhyndman.com/hyndsight/short-time-series/">Short time series</a> is Rob J Hyndman’s Fitting models to short time series. PDarima - Pmdarima‘s auto_arima function is extremely useful when building an ARIMA model as it helps us identify the most optimal p,d,q parameters and return a fitted ARIMA model; Muriel Kosaka’s Efficient Time-Series Using Python’s Pmdarima Library demonstrates the efficiency of pmdarima’s auto_arima() function compared to implementing a traditional ARIMA model: <a href="https://towardsdatascience.com/efficient-time-series-using-pythons-pmdarima-library-f6825407b7f0">https://towardsdatascience.com/efficient-time-series-using-pythons-pmdarima-library-f6825407b7f0</a>. How little data is enough is the question of <a href="https://robjhyndman.com/papers/shortseasonal.pdf">Min sample size for short seasonal time series</a>.</p>
+<p><a href="https://machinelearningmastery.com/time-series-forecasting-methods-in-python-cheat-sheet/">More mastery on short time series.</a> is MachineLearningMastery’s 11 Classical Time Series Forecasting Methods in Python (Cheat Sheet), which lists:</p>
+<ol type="1">
+<li>Autoregression (AR)</li>
+<li>Moving Average (MA)</li>
+<li>Autoregressive Moving Average (ARMA)</li>
+<li>Autoregressive Integrated Moving Average (ARIMA)</li>
+<li>Seasonal Autoregressive Integrated Moving-Average (SARIMA)</li>
+<li>Seasonal Autoregressive Integrated Moving-Average with Exogenous Regressors (SARIMAX)</li>
+<li>Vector Autoregression (VAR)</li>
+<li>Vector Autoregression Moving-Average (VARMA)</li>
+<li>Vector Autoregression Moving-Average with Exogenous Regressors (VARMAX)</li>
+<li>Simple Exponential Smoothing (SES)</li>
+<li>Holt Winter’s Exponential Smoothing (HWES)</li>
+</ol>
+<p>Auto ARIMA also scales to many series: Michael Keith’s Multiple Series? Forecast Them together with any Sklearn Model shows how to use Python to forecast the trends of multiple series at the same time, 1. <a href="https://towardsdatascience.com/time-series-forecasting-using-auto-arima-in-python-bb83e49210cd">https://towardsdatascience.com/time-series-forecasting-using-auto-arima-in-python-bb83e49210cd</a></p>
+<p>Predicting actual Values of time series using observations is a different angle: <a href="https://www.youtube.com/watch?v=CaCcOwJPytQ">Using kalman filters</a> - explains the concept etc, 1 out of 55 videos.</p>
+</section>
+<section id="forecasting-methods-deprecated-found-on-archive" class="level3">
+<h3 class="anchored" data-anchor-id="forecasting-methods-deprecated-found-on-archive"><a href="https://web.archive.org/web/20220526090227/https://www.otexts.org/fpp/2/3">Forecasting methods</a> (deprecated, found on archive)</h3>
+<p>Before reaching for ARIMA, the textbook sets simple benchmarks that any model must beat:</p>
+<ul>
+<li>Average: Forecasts of all future values are equal to the mean of the historical data.</li>
+<li>Naive: Forecasts are simply set to be the value of the last observation.</li>
+<li>Seasonal Naive: forecast to be equal to the last observed value from the same season of the year</li>
+<li>Drift: A variation on the naïve method is to allow the forecasts to increase or decrease over time, the drift is set to be the average change seen in the historical data.</li>
+</ul>
+</section>
+<section id="evaluate-forecast-accuracy-deprecated-found-on-archive" class="level3">
+<h3 class="anchored" data-anchor-id="evaluate-forecast-accuracy-deprecated-found-on-archive"><a href="https://web.archive.org/web/20220517094902/https://www.otexts.org/fpp/2/5/">Evaluate forecast accuracy</a> (deprecated, found on archive)</h3>
+<p>A benchmark only matters once there is a way to score it. The figure summarizes the accuracy measures from the textbook section in the heading.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-4520aee72acc.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh6.googleusercontent.com/-t5303-rJtTF8gUP5GRrHwx9gVJTaM5zObpxRFO5iD1jgkSC-qxX1Q8-7fPnP1cb9Vo3reKMtL5f_d41XvX0xjHxTlCtHOJ7i99aaHj7YLSa_vu4E5nCg1IQCWi5YyZvQt-O1TJ3">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>Regression forecasts usually carry calendar effects as dummy variables, and that is where beginners trip. Dummy variables: sunday, monday, tues,wed,thurs, friday. NO SATURDAY! Notice that only six dummy variables are needed to code seven categories. That is because the seventh category (in this case Sunday) is specified when the dummy variables are all set to zero. Many beginners will try to add a seventh dummy variable for the seventh category. This is known as the “dummy variable trap” because it will cause the regression to fail.</p>
+<p>The same trick handles other effects:</p>
+<ul>
+<li>Outliers: If there is an outlier in the data, rather than omit it, you can use a dummy variable to remove its effect. In this case, the dummy variable takes value one for that observation and zero everywhere else.</li>
+<li>Public holidays: For daily data, the effect of public holidays can be accounted for by including a dummy variable predictor taking value one on public holidays and zero elsewhere.</li>
+<li>Easter: is different from most holidays because it is not held on the same date each year and the effect can last for several days. In this case, a dummy variable can be used with value one where any part of the holiday falls in the particular time period and zero otherwise.</li>
+<li>Trading days: The number of trading days in a month can vary considerably and can have a substantial effect on sales data. To allow for this, the number of trading days in each month can be included as a predictor. An alternative that allows for the effects of different days of the week has the following predictors. # Mondays in month;# Tuesdays in month;# Sundays in month.</li>
+<li>Advertising: <span class="math inline">\(advertising for previous month;\)</span>advertising for two months previously</li>
+</ul>
+</section>
+<section id="classification" class="level3">
+<h3 class="anchored" data-anchor-id="classification">CLASSIFICATION</h3>
+<p>Forecasting predicts the next value; classification labels a whole series, and that needs a distance between series. <a href="https://stats.stackexchange.com/questions/131281/dynamic-time-warping-clustering/131284">Stackexchange</a> - Yes, you can use DTW approach for classification and clustering of time series. I’ve compiled the following resources, which are focused on this very topic (I’ve recently answered a similar question, but not on this site, so I’m copying the contents here for everybody’s convenience):</p>
+<ul>
+<li>UCR Time Series Classification/Clustering: main page, software page and corresponding paper</li>
+<li>Time Series Classification and Clustering with Python: a blog post</li>
+<li>Capital Bikeshare: Time Series Clustering: another blog post</li>
+<li>Jupyter Notebook Viewer. Time Series Classification and Clustering: <a href="https://nbviewer.org/github/alexminnaar/time-series-classification-and-clustering/blob/master/Time%20Series%20Classification%20and%20Clustering.ipynb">ipython notebook</a></li>
+<li>Dynamic Time Warping using rpy and Python:. <a href="https://nipunbatra.wordpress.com/2013/06/09/dynamic-time-warping-using-rpy-and-python">another blog post</a></li>
+<li>Mining Time-series with Trillions of Points: Dynamic Time Warping at Scale: another blog post</li>
+<li>Time Series Analysis and Mining in R (to add R to the mix): yet another blog post</li>
+<li>And, finally, two tools implementing/supporting DTW, to top it off: R package and Python module</li>
+</ul>
+<p>Two of those answers have addresses of their own. The Mining Time-series with Trillions of Points: Dynamic Time Warping at scale post, another blog post, takes a similarity measure that’s already well-known and runs it at scale: <a href="http://practicalquant.blogspot.com/2012/10/mining-time-series-with-trillions-of.html">http://practicalquant.blogspot.com/2012/10/mining-time-series-with-trillions-of.html</a>. Time Series Analysis and Mining with R on blog.RDataMining.com is yet another blog post: <a href="http://rdatamining.wordpress.com/2011/08/23/time-series-analysis-and-mining-with-r">http://rdatamining.wordpress.com/2011/08/23/time-series-analysis-and-mining-with-r</a>. The Python module from that list is kept at the end.</p>
+<p>Tree models are the other way to classify or regress on series. Satya Pattnaik’s A LightGBM Autoregressor — Using Sktime is at <a href="https://towardsdatascience.com/a-lightgbm-autoregressor-using-sktime-6402726e0e7b">https://towardsdatascience.com/a-lightgbm-autoregressor-using-sktime-6402726e0e7b</a>. To give those models a better notion of time, Marco Cerliani’s Time2vec for Time Series features encoding shows how to learn a valuable representation of time for your Machine Learning Model: <a href="https://towardsdatascience.com/time2vec-for-time-series-features-encoding-a03a4f3f937e">https://towardsdatascience.com/time2vec-for-time-series-features-encoding-a03a4f3f937e</a></p>
+</section>
+<section id="kalman-filters-in-matlab" class="level3">
+<h3 class="anchored" data-anchor-id="kalman-filters-in-matlab"><a href="https://www.youtube.com/watch?v=4OerJmPpkRg">Kalman filters in matlab</a></h3>
+<p>The Kalman filter video from the short-series section has a MATLAB counterpart. The heading link is MATLAB’s State Observers | Understanding Kalman Filters, Part 2.</p>
+</section>
+<section id="ltsm-for-time-series" class="level3">
+<h3 class="anchored" data-anchor-id="ltsm-for-time-series"><a href="http://machinelearningmastery.com/time-series-prediction-lstm-recurrent-neural-networks-python-keras/">LTSM for time series</a></h3>
+<p>Kalman filters model hidden state explicitly; an LSTM learns it. The heading link is Jason Brownlee’s Time Series Prediction with LSTM Recurrent Neural Networks in Python with Keras, which notes that time series add the complexity of a sequence dependence among the input variables, and that the LSTM is a recurrent network designed to handle it.</p>
+<p>The same notes are in <a href="../deep-learning/deep-neural-time-series.html">Deep Neural Time Series</a> and <a href="../deep-learning/recurrent-nets.html#lstm">LSTM</a>.</p>
+<p>There are three types of gates within a unit:</p>
+<ul>
+<li>Forget Gate: conditionally decides what information to throw away from the block.</li>
+<li>Input Gate: conditionally decides which values from the input to update the memory state.</li>
+<li>Output Gate: conditionally decides what to output based on input and the memory of the block.</li>
+</ul>
+<p>Using lstm to predict sun spots, has some autocorrelation usage. <a href="https://www.business-science.io/timeseries-analysis/2018/04/18/keras-lstm-sunspots-time-series-prediction.html">Part 1</a> teaches time series analysis with Keras LSTM deep learning by predicting sunspots ten years into the future. <a href="https://www.business-science.io/timeseries-analysis/2018/07/01/keras-lstm-sunspots-part2.html">Part 2</a> continues the KERAS LSTM deep learning time series analysis on the NASA sunspots data set.</p>
+</section>
+<section id="tools" class="level3">
+<h3 class="anchored" data-anchor-id="tools">TOOLS</h3>
+<p>Every method above has a library. SKtime - is a sk-based api, with an introduction on medium (kept at the end), and it integrates algos from tsfresh and tslearn. (really good) A LightGBM Autoregressor — Using Sktime, explains about the basics in time series prediction, splitting, next step, delayed step, multi step, deseason. <a href="https://github.com/sktime/sktime-dl">SKtime-DL - using keras and DL</a> is marked DEPRECATED, now in sktime - it was the companion package for deep learning based on TensorFlow.</p>
+<p>For features and distances there are two older libraries. <a href="https://tsfresh.readthedocs.io/en/latest/">TSFresh</a> - extracts 1200 features, filters them using FDR for time series classification etc. <a href="https://tslearn.readthedocs.io/en/stable/">TSlearn</a> - DTW, shapes, shapelets (keras layer), time series kmeans/clustering/svm/svr/KNN/bary centers/PAA/SAX</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-0700069a56bf.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh5.googleusercontent.com/q4duc9XMnsYnOvbMeBcWLWf6T1uyPMrhBoPZEVVL16hS2UJJTalHA3MUE12kMo308fF1nO-qCGxeDefjvoLz106E7ZjkUTiFriggG98iX6H9vlaROGNnOdNpjEy6zZViK4Tl43mn">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>The DTW from the classification section has a dedicated library. <a href="https://dtaidistance.readthedocs.io/en/latest/index.html">DTAIDistance</a> - Library for time series distances (e.g.&nbsp;Dynamic Time Warping) used in the <a href="https://dtai.cs.kuleuven.be/">DTAI Research Group</a>. The library offers a pure Python implementation and a faster implementation in C. The C implementation has only Cython as a dependency. It is compatible with Numpy and Pandas and implemented to avoid unnecessary data copy operations. Its clustering modules are <a href="https://dtaidistance.readthedocs.io/en/latest/modules/clustering/hierarchical.html">dtaidistance.clustering.hierarchical</a>, <a href="https://dtaidistance.readthedocs.io/en/latest/modules/clustering/kmeans.html">Ddtaidistance.clustering.kmeans</a>, and <a href="https://dtaidistance.readthedocs.io/en/latest/modules/clustering/medoids.html">Dtaidistance.clustering.medoids</a>.</p>
+<p>For forecasting in one package, <a href="https://unit8co.github.io/darts/">Darts</a> is a Python library for user-friendly forecasting and anomaly detection on time series. See its <a href="https://unit8co.github.io/darts/#forecasting-models">Forecasting models</a> &amp; <a href="https://unit8co.github.io/darts/#example-usage">Examples</a>.</p>
+<p>The same distances can also identify anomalies, outliers or abnormal behaviour (see for example the <a href="https://github.com/Vincent-Vercruyssen/anomatools">anomatools package</a>, a toolbox for anomaly detection).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-bf36052b3a66.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh3.googleusercontent.com/7nxg_PC85TDLAnkrIt2lNm3VhLRcFKwlGlEZOd4Ua7UnPFGctGheUcyzzIwVW39N8cAW7fF8cwvMJUySX6K4rkQNz1C5kGRL5P4LIPB0lNUl9gIietACvRxm4nokLL1Chr57024F">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>When a few labels are available, there is Semi supervised with DTAIDistance - Active semi-supervised clustering. The recommended method for perform active semi-supervised clustering using DTAIDistance is to use the COBRAS for time series clustering: <a href="https://github.com/ML-KULeuven/cobras">https://github.com/ML-KULeuven/cobras</a>. COBRAS is a library for semi-supervised time series clustering using pairwise constraints, which natively supports both dtaidistance.dtw and kshape.</p>
+<p>Warping can also be learned. <a href="https://github.com/ahwillia/affinewarp">Affine warp</a>, a neural net with time warping - as part of the following manuscript, which focuses on analysis of large-scale neural recordings (though this code can be also be applied to many other data types). <a href="https://github.com/josifgrabocka/neuralwarp">Neural warp</a> is a supporting website for the paper “NeuralWarp: Time-Series Similarity with Warping Networks”, and the paper itself is <a href="https://arxiv.org/pdf/1812.08306">NeuralWarp</a> Time Series Similarity with Warping Networks.</p>
+<p>The tools all rest on one idea about features. <a href="https://medium.com/making-sense-of-data/time-series-next-value-prediction-using-regression-over-a-rolling-window-228f0acae363">A great introduction into time series</a> - “The approach is to come up with a list of features that captures the temporal aspects so that the auto correlation information is not lost.” basically tells us to take sequence features and create (auto)-correlated new variables using a time window, i.e., “Time series forecasts as regression that factor in autocorrelation as well.”. we can transform raw features into other type of features that explain the relationship in time between features. we measure success using loss functions, MAE RMSE MAPE RMSEP AC-ERROR-RATE</p>
+<p><a href="http://blog.kaggle.com/2016/02/03/rossmann-store-sales-winners-interview-2nd-place-nima-shahbazi/">Interesting idea</a> on how to define ‘time series’ dummy variables that utilize beginning\end of certain holiday events, including important information on what NOT to filter even if it seems insignificant, such as zero sales that may indicate some relationship to many sales the following day.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-fef67e8b36ca.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh6.googleusercontent.com/hUyX6IBOvCb8hrjHVG8edxDWmnHLwe6J2hf-_cGXhpSuhWAGPg7ahENwlXftItTY6kn1rw4GZxeGBwqJRa51XAQxTu4zZD_p_S93yCZvaXlU6QJJPV8jJHdq8HVVX88sOE95QBo_">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>Those features only make sense against the patterns they are meant to capture. <a href="https://web.archive.org/web/20180117032938/https://www.otexts.org/fpp/2/1">Time series patterns:</a> (deprecated, found on archive) A trend (a,b,c) exists when there is a long-term increase or decrease in the data. A seasonal (a - big waves) pattern occurs when a time series is affected by seasonal factors such as the time of the year or the day of the week. The monthly sales induced by the change in cost at the end of the calendar year. A cycle (a) occurs when the data exhibit rises and falls that are not of a fixed period - sometimes years.</p>
+<p><a href="https://otexts.com/fpp2/graphics.html#autocorrelation">Some statistical measures</a> (mean, median, percentiles, iqr, std dev, bivariate statistics - correlation between variables)</p>
+<p>Bivariate Formula: this correlation measures the extent of a linear relationship between two variables. high number = high correlation between two variable. The value of r always lies between -1 and 1 with negative values indicating a negative relationship and positive values indicating a positive relationship. Negative = decreasing, positive = increasing.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-49e1a9c9f846.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh4.googleusercontent.com/POsJ_tINRsrxwTHCkx56YjkN9irF-Z3atalMhZobbKPqz2zVmNEUnmtXMwimpCAMcNSutHGtk8Nn5bJTLgURfqNxmmg6BzpE2ruf5hbDxBSwB_IIafOvoFbQQARwZDGvohhEIgvY">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>But correlation can LIE, the following has 0.8 correlation for all of the graphs:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-6ef2dbb63a24.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh6.googleusercontent.com/fsfNgKsimmzrD6j2OduCclfo9Facq9w6caU5fXNaGq3dBG6TdY1cDVOBDJ5eNGT7Sjwgi1PCrQtteuFnps1tWqKiTFXpUhUgrFVG_GT--CHZhyF2kOGpuYp9pRJjZmE8KTRFfPsA">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>Autocorrelation measures the linear relationship between lagged values of a time series. L8 is correlated, and has a high measure of 0.83. White-noise has autocorrelation of 0.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-0ff80aebaef9.png" class="img-fluid figure-img"></p>
+<figcaption>Figure. Credit: <a href="https://lh6.googleusercontent.com/G2xzLwQkZaWNkLQseUHw2A1PHdq5zx0en1EZRhIKfK8m4QdxFvZ0k5wDNZDj3xMDV8IygVeQRBAeRHEtrVCULdlr9HKRuP3cjNHFwT996Ul07FXP-e8SlDFCOSQiXPdWo01ldecp">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="timeseries" class="level2">
+<h2 class="anchored" data-anchor-id="timeseries">Timeseries</h2>
+<p>All of the above starts with a series loaded and shaped in Pandas. The same notes are in <a href="../predictive-ml/forecasting.html">Timeseries</a>.</p>
+<p>(good) <a href="https://medium.com/data-science/practical-guide-for-time-series-analysis-with-pandas-196b8b46858f">Pandas time series manipulation</a> is the Practical Guide for Time Series Analysis with Pandas. <a href="https://medium.com/data-science/using-the-pandas-resample-function-a231144194c4">Using resample</a> is Jeremy Chow’s introductory dive into the technical aspects of the pandas resample function for datetime manipulation, meant as readable pseudo-documentation for those who would rather not dig through the pandas source code. The figure is his.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-f2b33a13212b.png" class="img-fluid figure-img"></p>
+<figcaption>Pandas resample illustration. Credit: by <a href="https://medium.com/data-science/using-the-pandas-resample-function-a231144194c4">Jeremy Chow</a>.</figcaption>
+</figure>
+</div>
+<p>Past basic TS manipulation, the next step is to <a href="https://stackoverflow.com/questions/32241692/fill-missing-timeseries-data-using-pandas-or-numpy">Fill missing ts gaps, or how to resample</a>, the Stack Overflow question on filling missing timeseries data using pandas or numpy.</p>
+<p>From Pandas the series moves into SCI-KIT LEARN. Pipeline t <a href="https://cmry.nl/notes/serialize">o json 1</a> is Scikit-learn Pipeline Persistence and JSON Serialization, which opens by thanking Sebastian Raschka and Chris Wagner for the text and code behind it, and <a href="https://cmry.nl/notes/serialize-sk">2</a> is Part II, a follow-up to that post. <a href="https://github.com/NVIDIA/cuml">cuML</a> - Multi gpu, multi node-gpu alternative for SKLEARN algorithms, and the <a href="https://www.reddit.com/r/MachineLearning/comments/e0j9cb/p_2000x_faster_rapids_tsne_3_hours_down_to_5/">Gpu TSNE ^</a> thread goes with it. <a href="http://machinelearningmastery.com/get-your-hands-dirty-with-scikit-learn-now/">Awesome code examples</a> about using svm/knn/naive/log regression in sklearn in python, i.e., “fitting a model onto the data”.</p>
+<p>When one machine is not enough, dask handles parallel computing with task scheduling. <a href="https://github.com/dask/dask">Parallelism of numpy, pandas and sklearn using dask and clusters</a> is the repo, the <a href="https://dask.pydata.org/en/latest/">Webpage</a> is the Dask documentation, the dask-ml <a href="http://dask-ml.readthedocs.io/en/latest/index.html">docs</a> now report that the API page has moved, and there is an <a href="https://hub.mybinder.org/user/dask-dask-examples-6bi4j3qj/notebooks/machine-learning.ipynb">example in jupyter</a>.</p>
+<p>Also Insanely fast, <a href="https://www.youtube.com/watch?v=5Zf6DQaf7jk">see here</a>, Tom Augspurger’s talk on distributed scikit learn.</p>
+<p>Finally, the pipelines themselves can be written in a functional api for sk learn, using pipelines. thank you sk-lego.</p>
+<p><img src="../gitbook/assets/gimg-83b1fcbbc61e.png" class="img-fluid" alt="SK-Lego pipeline illustration. Credit: by SK-Lego."> <img src="../gitbook/assets/gimg-9538a8273118.png" class="img-fluid" alt="SK-Lego pipeline illustration. Credit: by SK-Lego."> <img src="../gitbook/assets/gimg-b59ff3ac85bb.png" class="img-fluid" alt="SK-Lego pipeline illustration. Credit: by SK-Lego."></p>
+<p>Images by <a href="https://medium.com/@jeremyrchow">SK-Lego</a></p>
+</section>
+<section id="deprecated-links" class="level2">
+<h2 class="anchored" data-anchor-id="deprecated-links">Deprecated links</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These links and images no longer work. The original wording is kept here. A same-resource copy, when one was checked, is used above.</p>
+</div>
+</div>
+<ul>
+<li>medium. This address no longer opens: https://towardsdatascience.com/sktime-a-unified-python-library-for-time-series-machine-learning-3c103c139a55</li>
+<li>With a gap. This address no longer opens: https://scikit-lego.readthedocs.io/en/latest/timegapsplit.html</li>
+<li>Creating. This address no longer opens: https://scikit-lego.readthedocs.io/en/latest/preprocessing.html#Repeating-Basis-Function-Transformer</li>
+<li>1, scikit-lego with a decay estimator. This address no longer opens: https://scikit-lego.readthedocs.io/en/latest/meta.html#Decayed-Estimation</li>
+<li>Shay on stationary time series, AR, ARMA. This address no longer opens: https://towardsdatascience.com/stationarity-in-time-series-analysis-90c94f27322</li>
+<li>Python module. This address no longer opens: http://mlpy.sourceforge.net/</li>
+</ul>
+
+
+<div class="newsletter newsletter-in-column">
+<div class="newsletter-inner">
+<div class="newsletter-words">
+<div class="newsletter-label">
+Newsletter
+</div>
+<div class="newsletter-title">
+Everything new I write, by email
+</div>
+<div class="newsletter-line">
+New articles, news of the book and additions to the compendiums, on AI and leading the teams that build it.
+</div>
+</div>
+<div class="newsletter-sign-up">
+<form class="newsletter-form" method="post" action="https://app.kit.com/forms/10378660/subscriptions">
+<input class="newsletter-field" type="email" required="" autocomplete="email" name="email_address" placeholder="Your email address" aria-label="Your email address">
+<button class="newsletter-button" type="submit">Subscribe</button>
+</form>
+<div class="newsletter-note">
+Free. Unsubscribe at any time.
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/www\.mlcompendium\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../predictive-ml/templatization.html" class="pagination-link" aria-label="Log Parsing / Templatization">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Log Parsing / Templatization</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../predictive-ml/time-series-search.html" class="pagination-link" aria-label="Time Series Search">
+        <span class="nav-page-text"><span class="chapter-title">Time Series Search</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar"></div></div>
+<script>
+  (function () {
+    var progress = document.querySelector(".reading-progress");
+    if (!progress) return;
+    var bar = progress.querySelector(".reading-progress-bar");
+    // The bar hangs under the top bar, whatever height that has.
+    var topBar = document.getElementById("quarto-header");
+    if (topBar) topBar.appendChild(progress);
+    function update() {
+      var page = document.documentElement;
+      var scrollable = page.scrollHeight - page.clientHeight;
+      var share = scrollable > 0 ? page.scrollTop / scrollable : 0;
+      bar.style.transform = "scaleX(" + share + ")";
+    }
+    document.addEventListener("scroll", update, { passive: true });
+    update();
+  })();
+</script>
+<script>
+  // A chapter's header band (written by filters/page-header.lua at the top of
+  // the article column) is moved to sit right under the top bar, across the
+  // whole window and above the sidebar. Without this script it stays where
+  // it was written.
+  (function () {
+    var band = document.querySelector(".book-page-header");
+    var columns = document.getElementById("quarto-content");
+    if (!band || !columns) return;
+    columns.parentNode.insertBefore(band, columns);
+  })();
+</script>
+<script>
+  // The newsletter's slim line (written by filters/newsletter.lua at the top
+  // of the page's column) is moved to sit right under the top bar, across
+  // the whole window and above a chapter's header band, whichever of the
+  // two scripts runs first. Without this script it stays where it was written.
+  (function () {
+    var line = document.querySelector(".newsletter-top");
+    var columns = document.getElementById("quarto-content");
+    if (!line || !columns) return;
+    var band = columns.parentNode.querySelector(":scope > .book-page-header");
+    columns.parentNode.insertBefore(line, band || columns);
+  })();
+</script>
+<!-- The footer the author's sites share, at the bottom of every page of a
+     site that asks for it (`author-footer: true` in a site's settings; see
+     gitbook/project.py). It follows the footer of www.oricohen.com: a short
+     invitation, where to follow the author, what else of his to read, and
+     whose work this is. book.scss styles it. To add or change a link, change
+     it here; every site gets it at its next build. A book written in Quarto
+     asks for it with `book-design: author-footer: true` (manuscript/project.py). -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-lead">
+      <p class="site-footer-invitation">Building or backing something agentic? Let’s talk.</p>
+      <p class="site-footer-note">The fastest way to reach me is a message on LinkedIn or X.</p>
+    </div>
+    <div class="site-footer-columns">
+      <nav class="site-footer-column" aria-label="Follow">
+        <p class="site-footer-title">Follow</p>
+        <a href="https://www.linkedin.com/in/cohenori/">LinkedIn</a>
+        <a href="https://x.com/cohenori">X</a>
+        <a href="https://oricohen.substack.com/">Substack</a>
+        <a href="https://github.com/orico">GitHub</a>
+        <a href="https://medium.com/@cohenori">Medium</a>
+      </nav>
+      <nav class="site-footer-column" aria-label="Read">
+        <p class="site-footer-title">Read</p>
+        <a href="https://book.oricohen.com/">The AI teams book</a>
+        <a href="https://blog.oricohen.com/">Blog</a>
+        <a href="https://www.stateofgenai.com/">State of Agentic AI</a>
+        <a href="https://www.mlcompendium.com/">AI Compendium</a>
+        <a href="https://www.opscompendium.com/">Ops Compendium</a>
+        <a href="https://www.flexeegile.com/">Flexeegile</a>
+      </nav>
+    </div>
+    <p class="site-footer-legal">© <span class="site-footer-year"></span> <a href="https://www.oricohen.com/">Dr. Ori Cohen</a></p>
+  </div>
+</footer>
+<script>
+  // Writes the current year into the footer's last line. On a site that
+  // has a footer line of its own (Quarto's page footer, a book's rights
+  // notice), this footer moves above that line, which then is the last
+  // line; book.scss hides this footer's own last line there.
+  (function () {
+    var year = document.querySelector(".site-footer-year");
+    if (year) year.textContent = new Date().getFullYear();
+    var footer = document.querySelector(".site-footer");
+    var sitesOwnLine = document.querySelector("footer.footer");
+    if (footer && sitesOwnLine) sitesOwnLine.before(footer);
+  })();
+</script>
+
+
+
+
+</body></html>

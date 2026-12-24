@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Interpretable &amp; Explainable AI (XAI) – AI Compendium</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../responsible-ai/fairness-accountability-and-transparency.html" rel="next">
+<link href="../responsible-ai/calibration.html" rel="prev">
+<link href="../images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-393e65ef92e33d6c5b6b866c7465d8b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-1c085d9959a9d63c07bc22bbc5b21954.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-393e65ef92e33d6c5b6b866c7465d8b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6ab13a816d65a4242bc290401b434957.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-534c3ef4e1452d19bd1a4ae563d4b109.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6ab13a816d65a4242bc290401b434957.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Search",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/logo.png" alt="AI Compendium" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">AI Compendium</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://blog.oricohen.com/"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/orico/www.mlcompendium.com"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Star on GitHub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../responsible-ai/intro.html">Responsible AI</a></li><li class="breadcrumb-item"><a href="../responsible-ai/interpretable-and-explainable-ai-xai.html"><span class="chapter-title">Interpretable &amp; Explainable AI (XAI)</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI Compendium</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/thanks-page.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Thanks Page</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../business-problems/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Business Problems</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../business-problems/data-science.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Science</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../business-problems/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../data/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/datasets-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/feature-types.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feature Types</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/datasets/data-catalogs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Catalogs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/dataset-confidence.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dataset Confidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/datasets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/named-datasets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Named Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/datasets-outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/processing-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Processing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/distribution-transformation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Distribution Transformation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/normalization-and-scaling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Normalization &amp; Scaling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/processing/data-pipelines.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Pipelines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/feature-engineering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feature Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/annotation-and-disagreement.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Annotation &amp; Disagreement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/processing-outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/analytics-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/distribution.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/probability-and-statistics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability &amp; Statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/information-theory.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Information Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/analytics/data-analytics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Analytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/dependence-and-selection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dependence and Selection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/analytics-outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-science-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Science Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/multi-cpu-processing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multi CPU Processing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/sql.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">SQL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/lakes-and-warehouses.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Databases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/database-architecture-and-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Database Modeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-engineering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-architecture.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-platforms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/patterns.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Patterns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-quality.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Quality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-observability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Observability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-lineage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Lineage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-contract.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Contract</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-governance.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Governance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-mesh.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Mesh</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-product.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Product</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-strategy.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Strategy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-vision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Vision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-teams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Teams</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-kpis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data KPIs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-program-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Program Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering/data-engineering-questions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Engineering Questions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/engineering-outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../problem-framing/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem Framing</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/types-of-machine-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/multi-label-classification.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multi Label Classification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/weakly-supervised.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Weakly Supervised</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/label-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Label Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/semi-supervised.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Semi Supervised</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/active-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Active Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/online-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Online Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/n-shot-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">N-Shot Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/model-families.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Families</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problem-framing/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../evals/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evals</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/evaluation-metrics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Evaluation Metrics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/validation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets Reliability &amp; Correctness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/training-strategies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Training Strategies</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/hyper-parameter-optimization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hyper Parameter Optimization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/data-and-model-tests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data &amp; Model Tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/benchmarking.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Benchmarking</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evals/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../predictive-ml/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Predictive ML</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/data-mining.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Mining</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/linear-separator-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Linear Separator Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/nearest-neighbors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nearest Neighbors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/regularization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regularization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/probabilistic-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probabilistic Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/regression.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/decision-trees.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Decision Trees</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/ensembles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ensembles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/genetic-algorithms-and-genetic-programming.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Genetic Algorithms &amp; Genetic Programming</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/learning-classifier-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Learning Classifier Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/clustering-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Clustering Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/dimensionality-reduction-methods.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dimensionality Reduction Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/anomaly-detection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Anomaly Detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/process-mining.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Mining</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/templatization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Log Parsing / Templatization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/forecasting.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Forecasting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/time-series-search.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time Series Search</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/fourier-transform.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fourier Transform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/digital-signal-processing-dsp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Digital Signal Processing (DSP)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/audio-basics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Audio Basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/audio-terminology.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Audio Terminology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/audio-feature-engineering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Audio Feature Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/audio-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Audio Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/graph-theory.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Graph Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/social-network-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Social Network Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../predictive-ml/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../decision-intelligence/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decision Intelligence</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/design-of-experiments.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/doe-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DOE Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/factorial-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Factorial Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/hypothesis-testing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hypothesis Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/a-b-testing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A/B Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/multi-armed-bandits.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multi Armed Bandits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/contextual-bandits.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Contextual Bandits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/active-learning-algorithms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Active Learning Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/incremental-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Incremental Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/follow-the-regularized-leader.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Follow the regularized leader</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/reinforcement-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reinforcement Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/propensity-score-matching.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propensity Score Matching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/root-cause-effects-rce-rca.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Root Cause Effects (RCE/RCA)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../decision-intelligence/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../deep-learning/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Deep Learning</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/calculus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/game-theory.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Game Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Nets Basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-network-optimization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Network Optimization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-frameworks.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Frameworks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/autoencoders.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Autoencoders</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/convolutional-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Convolutional Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/recurrent-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Recurrent Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/attention.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Attention</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/transformers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transformers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/bayesian-neural-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Bayesian Neural Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/graph-neural-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Graph Neural Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/siamese-nets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Siamese Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/other-architectures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Other Architectures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/representations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Representations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/meta-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Meta Learning (AutoML)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-machine-vision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Machine Vision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-audio.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Audio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-tabular.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Tabular</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/deep-neural-time-series.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deep Neural Time Series</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../deep-learning/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../language-ai/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Natural Language Processing (NLP)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/a-reality-check.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A Reality Check</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/foundation-nlp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Foundation NLP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/nlp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">NLP Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/name-matching.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Name Matching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/string-matching.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">String Matching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/tf-idf.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TF-IDF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/topics-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topics Modeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/tokenization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tokenization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/named-entity-recognition-ner.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Named Entity Recognition (NER)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/sentiment-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sentiment Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/question-answering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Question Answering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/summarization.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Summarization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/language-detection-identification-generation-nld-nli-nlg.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Language Detection Identification Generation (NLD, NLI, NLG)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/search.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">SEARCH</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/intent-recognition.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Intent Recognition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/neural-nlp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Neural NLP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/language-embeddings.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Language Embeddings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/pretrained-language-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Pretrained Language Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/decoding-algorithms-for-nlp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Decoding Algorithms For NLP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/multi-language.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multi Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/augmentation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Augmentation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/knowledge-graphs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Knowledge Graphs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../language-ai/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../generative-ai/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Generative AI</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/methods.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/diffusion-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Diffusion Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/large-language-models-llms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Large Language Models (LLMs)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/prompt.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prompt</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/rag.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">RAG</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/agents.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/research-reviewer-agents.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Research and Reviewer Agents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/speech.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Speech</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/vision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/mix-n-match.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mix N Match</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/genai-applications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">GenAI Applications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/chat-ui-ux.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chat UI/UX</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/chat-bots.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chat Bots</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/conversation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conversation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/generative-ai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gen AI Industry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../generative-ai/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../responsible-ai/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Responsible AI</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/calibration.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calibration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/interpretable-and-explainable-ai-xai.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Interpretable &amp; Explainable AI (XAI)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/fairness-accountability-and-transparency.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fairness, Accountability, and Transparency</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/fairness-accountability-and-transparency-in-prompts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fairness, Accountability, and Transparency In Prompts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/unlearning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Unlearning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/federated-learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Federated Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../responsible-ai/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../ai-engineering/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI Engineering</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/definitions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Definitions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Intro</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Patterns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-teams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Teams</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-interview-questions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Interview Questions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/feature-stores-and-feature-pipelines.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feature Stores &amp; Feature Pipelines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/experiment-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ML Experiment Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-course.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Course</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/model-formats.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Formats</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-deployment.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Deployment</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/full-stack-and-ops.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/mlops-monitoring-and-alerts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ML Model Monitoring &amp; Alerts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/ai-as-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI As Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/ml-architecture.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ML Architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/mlops/humor.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Humor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/architecture/system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">System Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/architecture/development-concepts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Development Concepts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/architecture/algorithms-101.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Algorithms 101</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/architecture/problems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devsecops/tbd.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevSecOps Definitions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devsecops/tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevSecOps Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devsecops/concepts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevSecOps Concepts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/devops-strategy.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevOps Strategy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/literature.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">MLOps Literature</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DevOps Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/tutorials.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorials</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/continuous-integration.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuous Integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/docker.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Docker</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/kubernetes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kubernetes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/cloud-objects.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Cloud Objects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/key-value-db.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Key Value DB</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/api-gateway.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">API Gateway</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/infrastructure-as-code.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Infrastructure As code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/logs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Logs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/elk.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ELK</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/devops/full-stack-and-ops/slo.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">SLO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-engineering/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../ai-product/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI Product</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/product-vision-and-strategy.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Product Vision &amp; Strategy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/ideation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ideation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/user-experience-design-ux.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">User Experience Design (UX)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/product-managers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Product / Program Managers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/product-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Product Tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/product-management-resources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Product Management Resources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/business.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Business</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/expanding-your-data-science-skills.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Expanding Your Data Science Skills</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/data-science-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Science Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/project-and-program-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project &amp; Program Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/marketing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Marketing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/growth.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Growth</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/recommender-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Recommender Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/churn-prediction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Churn Prediction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/life-time-value-ltv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Life Time Value (LTV)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/survival-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Survival Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/fraud-detection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fraud Detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/propaganda-detection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propaganda Detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/drug-discovery.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Drug Discovery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/examples.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">NYC TAXI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/electronic-network-frequency-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Electronic Network Frequency Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-product/outro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Next</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/makeover.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">How the makeover was done</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/ops-makeover.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">How the makeover was done</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#xai" id="toc-xai" class="nav-link active" data-scroll-target="#xai">XAI</a></li>
+  <li><a href="#lime" id="toc-lime" class="nav-link" data-scroll-target="#lime">Lime</a></li>
+  <li><a href="#anchor" id="toc-anchor" class="nav-link" data-scroll-target="#anchor">Anchor</a></li>
+  <li><a href="#shap" id="toc-shap" class="nav-link" data-scroll-target="#shap">Shap</a></li>
+  <li><a href="#deprecated-links" id="toc-deprecated-links" class="nav-link" data-scroll-target="#deprecated-links">Deprecated links</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../responsible-ai/intro.html">Responsible AI</a></li><li class="breadcrumb-item"><a href="../responsible-ai/interpretable-and-explainable-ai-xai.html"><span class="chapter-title">Interpretable &amp; Explainable AI (XAI)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Interpretable &amp; Explainable AI (XAI)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="newsletter-top">
+<div class="newsletter-top-inner">
+<div class="newsletter-top-words">
+Everything new I write, by email
+</div>
+<form class="newsletter-form" method="post" action="https://app.kit.com/forms/10378660/subscriptions">
+<input class="newsletter-field" type="email" required="" autocomplete="email" name="email_address" placeholder="Your email address" aria-label="Your email address">
+<button class="newsletter-button" type="submit">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="book-page-header">
+<div class="book-page-header-inner">
+<div class="book-page-place">
+<div class="book-page-eyebrow">
+<a href="../responsible-ai/intro.html">Part X · Responsible AI</a>
+</div>
+<div class="book-chapter-position">
+Chapter 2 of 7
+</div>
+</div>
+<div class="book-page-title-row">
+<div class="book-chapter-number" aria-hidden="true">
+02
+</div>
+<section class="level1 book-page-title unnumbered unlisted">
+<h1 class="book-page-title unnumbered unlisted">Interpretable &amp; Explainable AI (XAI)</h1>
+</section>
+</div>
+<div class="book-page-credits">
+<div class="book-byline">
+<img src="../images/ori-cohen.jpg" class="img-fluid" alt="Dr.&nbsp;Ori Cohen"><span class="book-byline-name">Dr.&nbsp;Ori Cohen</span>
+</div>
+<div class="book-chapter-download">
+<a href="interpretable-and-explainable-ai-xai.pdf" class="book-chapter-pdf">Download this chapter (PDF)</a>
+</div>
+</div>
+</div>
+</div>
+<div class="book-lede">
+<p>A calibrated score still does not say why the model produced it, and that is the question explainability answers. The page opens with the field as a whole, its courses, surveys, the argument for interpretable models, and the libraries, then narrows to the three explainers most people reach for: LIME, Anchor, and SHAP.</p>
+</div>
+<p>The same notes are in <a href="../business-problems/data-science.html#books--notebooks">Books &amp; notebooks</a>.</p>
+<section id="xai" class="level2">
+<h2 class="anchored" data-anchor-id="xai">XAI</h2>
+<p>Before choosing a tool it helps to see the map of the field, starting with the overview figure below.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-ed6ddd926324.png" class="img-fluid figure-img"></p>
+<figcaption>Explainable AI. Credit: <a href="https://lh3.googleusercontent.com/gQgeZyxlXU37RydzNxXz1VitIZ-vdWr0YGy59EphP1cD8KqEE3VB58CGxxORvdmNuSLeRcRaytp7nJkFZveApPd4Fq8xEOV51ZSuXJsFdkU9EpL8d1cQRKzoCEpBjqARmiRD0NEV">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>The gentlest entry is DeepFindr’s “Explainable AI explained!” <a href="https://www.youtube.com/watch?v=OZJ1IgSgP9E&amp;list=PLV8yxwGOxvvovp-j6ztxhF3QcKXT6vORU&amp;index=4">A series of videos about XAI.</a> For breadth, the “Explainable AI resources” spreadsheet is <a href="https://docs.google.com/spreadsheets/d/1uQy6a3BfxOXI8Nh3ECH0bqqSc95zpy4eIp_9JAMBkKg/edit?usp=sharing">A curated document about XAI research resources.</a></p>
+<p>The full academic route is the Interpretability and Explainability in Machine Learning <a href="https://interpretable-ml-class.github.io/">course</a> / slides. Understanding, evaluating, rule based, prototype based, risk scores, generalized additive models, explaining black box, visualizing, feature importance, actionable explanations, casual models, human in the loop, connection with debugging. The same teacher’s material continues in three places: the Hima_CHIL.pptx deck <a href="https://drive.google.com/file/d/1xn2dCDAeEEhB_rex202KxMPqIPj31fZ4/view">Explainable Machine Learning: Understanding the Limits &amp; Pushing the Boundaries</a>; a tutorial by Hima Lakkaraju, the ACM “Tutorial: Explainable ML in the Wild” (tutorial VIDEO on <a href="https://www.youtube.com/watch?v=K6-ujR_67eY">youtube</a>); and her <a href="https://x.com/hima_lakkaraju/status/1390759698224271361">twitter</a> thread announcing a full seminar course on explainability in ML at Harvard, with last year’s version of the course linked, under the line “If you think that’s all we have got, you are wrong!”. The figure below comes from that tutorial material.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/gimg-7d772a63bca3.png" class="img-fluid figure-img"></p>
+<figcaption>Explainable AI tutorial figure. Credit: <a href="https://lh3.googleusercontent.com/rO4qszA6Hz3L21ZL3YOJB3GNG9u-Q0rGGQ0QxamCYq6MLwHPxkHhk5GUGhVpMKTM0EJH0SHDIr5Tts9vCvjTKWZzrKDdoaE8jfdLDV3Dstu66HiNYvKmoRBQDAEothlrQM7FSLdD">copied from the original hosted image</a>.</figcaption>
+</figure>
+</div>
+<p>The field has a dissenting voice that is worth hearing early: <a href="https://arxiv.org/pdf/1811.10154">Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead</a>. A great<a href="https://www.youtube.com/watch?app=desktop&amp;v=FEAk-U0dT8Y">talk</a> on the topic by Shir Meir Lador goes with it.</p>
+<p>The tutorials then show both how to explain and when to doubt the explanation. The <a href="https://explainml-tutorial.github.io/neurips20">explainML tutorial</a> is the NeurIPS 2020 tutorial page, the “Webpage for AAAI 2021, NeuRIPS 2020, and CPAIOR 2021 tutorials.” Its counterweight is the FAccT 2021 deck by Shalmali Joshi, Chirag Agarwal, and Hima Lakkaraju, <a href="https://docs.google.com/presentation/d/10a0PNKwoV3a1XChzvY-T1mWudtzUIZi3sCMzVwGSYfM/edit#slide=id.p">When not to trust explanations :)</a>.</p>
+<p>From the above image: <a href="https://arxiv.org/abs/2009.11698">Paper: Principles and practice of explainable models</a> - a really good review for everything XAI - “a survey to help industry practitioners (but also data scientists more broadly) understand the field of explainable machine learning better and apply the right tools. Our latter sections build a narrative around a putative data scientist, and discuss how she might go about explaining her models by asking the right questions. From an organization viewpoint, after motivating the area broadly, we discuss the main developments, including the principles that allow us to study transparent models vs opaque models, as well as model-specific or model-agnostic post-hoc explainability approaches. We also briefly reflect on deep learning models, and conclude with a discussion about future research directions.”</p>
+<p>A survey is easier to use next to a book. <a href="https://christophm.github.io/interpretable-ml-book/agnostic.html">Book: interpretable machine learning</a> opens its methods overview with a taxonomy, a map so the reader can see the forest for the trees before diving into individual models and methods; its author’s site is <a href="https://christophm.github.io/">christoph mulner</a>, which has since moved to christophmolnar.com. (great) <a href="https://thegradient.pub/interpretability-in-ml-a-broad-overview/">Interpretability overview,</a> transparent (simultability, decomposability, algorithmic transparency) post-hoc interpretability (text explanation, visual local, explanation by example,), evaluation, utility. <a href="https://medium.com/swlh/the-great-ai-debate-interpretability-1d139167b55">Medium: the great debate</a> is Kirthi Shankar Sivamani on why interpretability comes into question as deep learning models, now state of the art in image processing, NLP, and recommendation, get deployed.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/image (20).png" class="img-fluid figure-img"></p>
+<figcaption>The great AI debate on interpretability.</figcaption>
+</figure>
+</div>
+<p>Knowing the methods is not enough; they can be misread. <a href="https://arxiv.org/abs/2007.04131">Paper: pitfalls to avoid when interpreting ML models</a> “A growing number of techniques provide model interpretations, but can lead to wrong conclusions if applied incorrectly. We illustrate pitfalls of ML model interpretation such as bad model generalization, dependent features, feature interactions or unjustified causal interpretations. Our paper addresses ML practitioners by raising awareness of pitfalls and pointing out solutions for correct model interpretation, as well as ML researchers by discussing open issues for further research.” - mulner et al.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/image (14).png" class="img-fluid figure-img"></p>
+<figcaption>Pitfalls when interpreting ML models.</figcaption>
+</figure>
+</div>
+<p>With the pitfalls in mind, the practical write-ups come next. Rated three stars (***), <a href="https://francescopochetti.com/whitening-a-black-box-how-to-interpret-a-ml-model/">whitening a black box.</a> This is very good, includes eli5, lime, shap, many others. The code behind it is <a href="https://github.com/FraPochetti/KagglePlaygrounds/blob/master/InterpretableML.ipynb">The notebook!</a> in the KagglePlaygrounds repo, and the post itself is the <a href="https://francescopochetti.com/whitening-a-black-box-how-to-interpret-a-ml-model/">Blog</a>. For a whole book on the subject, <a href="https://web.archive.org/web/20201101014210/https://pbiecek.github.io/ema/">exploratory model analysis</a> (deprecated, found on archive) introduces a unified language for exploration, explanation and examination of predictive machine learning models.</p>
+<p>The libraries turn that language into code. <a href="https://github.com/SeldonIO/alibi">Alibi-explain</a> - White-box and black-box ML model explanation library. Alibi is an open source Python library aimed at machine learning model inspection and interpretation. The focus of the library is to provide high-quality implementations of black-box, white-box, local and global explanation methods for classification and regression models.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/image (10).png" class="img-fluid figure-img"></p>
+<figcaption>Alibi explain library.</figcaption>
+</figure>
+</div>
+<p>For a guided course, <a href="https://www.youtube.com/watch?v=1mNhPoab9JI">Hands on explainable ai</a> is the youtube talk, and its code is the Packt <a href="https://github.com/PacktPublishing/Hands-On-Explainable-AI-XAI-with-Python">git</a> repo for Explainable AI with Python. A warning belongs next to all these tools: <a href="https://medium.com/data-science/interpretable-machine-learning-with-xgboost-9ec80d148d27">Explainable methods</a> are not always consistent and do not agree with each other, this article has a make-sense explanation and flow for using shap and its many plots.</p>
+<p>For CNNs, the figure below shows the vision-specific options.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/image (38).png" class="img-fluid figure-img"></p>
+<figcaption><a href="https://github.com/raghakot/keras-vis">Keras-vis</a> for cnns, 3 methods, activation maximization, saliency and class activation maps</figcaption>
+</figure>
+</div>
+<p>Beyond this page, the same spreadsheet has <a href="https://docs.google.com/spreadsheets/d/1uQy6a3BfxOXI8Nh3ECH0bqqSc95zpy4eIp_9JAMBkKg/edit#gid=0">More resources!</a></p>
+<p>Gradient-based methods hide a choice that changes the answer. <a href="https://distill.pub/2020/attribution-baselines/">Visualizing the impact of feature attribution baseline</a> - Path attribution methods are a gradient-based way of explaining deep models. These methods require choosing a hyperparameter known as the baseline input. What does this hyperparameter mean, and how important is it? In this article, we investigate these questions using image classification networks as a case study. We discuss several different ways to choose a baseline input and the assumptions that are implicit in each baseline. Although we focus here on path attribution methods, our discussion of baselines is closely connected with the concept of missingness in the feature space - a concept that is critical to interpretability research.</p>
+<p>Google’s interactive tools let you probe a model instead of reading a plot. The WHAT IF TOOL - GOOGLE <a href="https://colab.research.google.com/github/PAIR-code/what-if-tool/blob/master/WIT_Smile_Detector.ipynb">notebook</a> runs the smile detector in Colab, and the <a href="https://pair-code.github.io/what-if-tool/learn/tutorials/walkthrough/">walkthrough</a> uses UCI Census data. <a href="https://pair-code.github.io/lit/">Language interpretability tool (LIT) -</a> The Language Interpretability Tool (LIT) is an open-source platform for visualization and understanding of NLP models.</p>
+<p>The interpretable-first argument comes back in its abstract form. <a href="https://arxiv.org/abs/1811.10154">Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead</a> - “trying to \textit{explain} black box models, rather than creating models that are \textit{interpretable} in the first place, is likely to perpetuate bad practices and can potentially cause catastrophic harm to society. There is a way forward – it is to design models that are inherently interpretable. This manuscript clarifies the chasm between explaining black boxes and using inherently interpretable models, outlines several key reasons why explainable black boxes should be avoided in high-stakes decisions, identifies challenges to interpretable machine learning, and provides several example applications where interpretable models could potentially replace black box models in criminal justice, healthcare, and computer vision.”</p>
+<p>Other angles on the same problem follow. <a href="https://medium.com/data-science/interpreting-black-box-machine-learning-models-with-genetic-algorithms-a803bfd134cb">Using genetic algorithms</a> is Federico Piccinini on interpreting black-box models whose predictions are becoming increasingly difficult, and sometimes impossible, to understand. <a href="https://pair-code.github.io/what-if-tool/demos/image.html">Google’s what-if tool</a> is the smile detector demo, from <a href="https://pair.withgoogle.com/">PAIR</a>, the People + AI Research team at Google that explores the human side of AI. <a href="https://github.com/scikit-learn-contrib/boruta_py">Boruta</a> (<a href="https://medium.com/data-science/boruta-explained-the-way-i-wish-someone-explained-it-to-me-4489d70e154a">medium</a>) was designed to automatically perform feature selection on a dataset using randomized features, i.e., measuring valid features against their shadow/noisy counterparts; the post explains why selecting only the relevant features removes unnecessary noise.</p>
+<p>The same notes are in <a href="../data/dependence-and-selection.html#feature-selection">FEATURE SELECTION</a>.</p>
+<p>Microsoft’s toolkit covers both halves of the field. <a href="https://interpret.ml/">InterpretML</a> is an open source toolkit for analyzing models and explaining behavior, and its <a href="https://github.com/interpretml/interpret">git</a> repo, by Microsoft, lets you fit interpretable models and explain blackbox machine learning. Interpretability also connects to robustness: <a href="https://icml.cc/virtual/2021/poster/10107">Connecting Interpretability and Robustness in Decision Trees through Separation</a> is the ICML poster, with code in its <a href="https://github.com/yangarbiter/interpretable-robust-trees">git</a> repo. For language models, <a href="https://github.com/cdpierse/transformers-interpret">Interpret Transformers</a> - explain transformers with 2 lines of code.</p>
+</section>
+<section id="lime" class="level2">
+<h2 class="anchored" data-anchor-id="lime">Lime</h2>
+<p>Among all those tools, LIME is the first local explainer most people learn: it explains one prediction at a time. The same notes are in <a href="../data/dependence-and-selection.html#feature-importance">FEATURE IMPORTANCE</a>.</p>
+<p><a href="https://medium.com/analytics-vidhya/explain-your-model-with-lime-5a1a5867b423">*** how lime works behind the scenes</a> is Chris Kuo starting from the questions the inventors of LIME were concerned with and then walking through their solutions. <a href="https://www.oreilly.com/learning/introduction-to-local-interpretable-model-agnostic-explanations-lime">LIME to interpret models</a> introduces the technique to explain the predictions of any machine learning classifier, for NLP and IMAGE, with the <a href="https://github.com/marcotcr/lime">github</a>- repo. In the experiments in <a href="http://arxiv.org/abs/1602.04938">our research paper</a>, “Why Should I Trust You?”, we demonstrate that both machine learning experts and lay users greatly benefit from explanations similar to Figures 5 and 6 and are able to choose which models generalize better, improve models by changing them, and get crucial insights into the models’ behavior.</p>
+</section>
+<section id="anchor" class="level2">
+<h2 class="anchored" data-anchor-id="anchor">Anchor</h2>
+<p>A LIME explanation holds near one point, but it does not say how far. Anchor, from the same authors, answers that with a rule.</p>
+<p><a href="https://github.com/marcotcr/anchor">Anchor from the authors of Lime,</a> - An anchor explanation is a rule that sufficiently “anchors” the prediction locally – such that changes to the rest of the feature values of the instance do not matter. In other words, for instances on which the anchor holds, the prediction is (almost) always the same.</p>
+</section>
+<section id="shap" class="level2">
+<h2 class="anchored" data-anchor-id="shap">Shap</h2>
+<p>Local rules still leave open how to divide a prediction fairly among features, and SHAP answers that with game theory. The same notes are in <a href="../data/dependence-and-selection.html#feature-importance">FEATURE IMPORTANCE</a>.</p>
+<p>The theory comes first. Data Science Garage’s “How SHAP value is calculated? It is not hard! (simple example)” shows how Shap values are calculated on <a href="https://www.youtube.com/watch?v=u7Om2joZWYs">youtube</a>. Cooporative game theory &amp; Shapely values is Anshika Parihar’s <a href="https://p17anshikap.medium.com/corporative-game-theory-and-shapley-values-b96dc7284701">Medium</a> post. Vincent Knight’s “Cooperative Games and the Shapley value” is on <a href="https://www.youtube.com/watch?v=w9O0fkfMkx0">youtube</a>, and his worked example is <a href="https://www.youtube.com/watch?v=aThG4YAFErw">Calculating a Taxi fare using Shap</a>. <a href="https://medium.com/data-science/shap-explained-the-way-i-wish-someone-explained-it-to-me-ab81cc69ef30">Shap explained</a> presents SHAP, SHapley Additive exPlanations, first published in 2017 by Lundberg and Lee, as a way to reverse-engineer the output of any predictive algorithm.</p>
+<p>The two libraries are easiest to compare side by side. Intro to shap and lime <a href="https://domino.ai/blog/shap-lime-python-libraries-part-1-great-explainers-pros-cons">part 1</a> is a brief technical introduction with code and output showing pros and cons of each, and <a href="https://domino.ai/blog/shap-lime-python-libraries-part-2-using-shap-lime">part 2</a> shows how to use them in practice and interpret their output.</p>
+<p>A series on Shap, Lime, by Chris Kuo, walks the same ground in order:</p>
+<ul>
+<li>Part I: <a href="https://medium.com/data-science/explain-your-model-with-the-shap-values-bc36aac4de3d">Explain Your Model with the SHAP Values</a>, on why interpretability is like a label on a drug bottle</li>
+<li>Part II: <a href="https://dataman-ai.medium.com/the-shap-with-more-elegant-charts-bc3e73fa1c0c">The SHAP with More Elegant Charts</a></li>
+<li>Part III: <a href="https://dataman-ai.medium.com/how-is-the-partial-dependent-plot-computed-8d2001a0e556">How Is the Partial Dependent Plot Calculated?</a>, the marginal effect that one or two features have on the predicted outcome</li>
+<li>Part VI: <a href="https://medium.com/analytics-vidhya/an-explanation-for-explainable-ai-xai-d56ae3dacd13">An Explanation for eXplainable AI</a></li>
+<li>Part V: Explain Any Models with the SHAP Values — Use the KernelExplainer</li>
+<li>Part VI: <a href="https://medium.com/dataman-in-ai/the-shap-values-with-h2o-models-773a203b75e3">The SHAP Values with H2O Models</a></li>
+<li>Part VII: <a href="https://medium.com/@Dataman.ai/explain-your-model-with-lime-5a1a5867b423">Explain Your Model with LIME</a></li>
+<li>Part VIII: <a href="https://medium.com/@Dataman.ai/explain-your-model-with-microsofts-interpretml-5daab1d693b4">Explain Your Model with Microsoft’s InterpretML</a></li>
+</ul>
+<p>Two older pointers, Medium Intro to lime and shap and the four-star In depth SHAP post, are kept at the end of the page. The library itself is on <a href="https://github.com/shap/shap">Github</a>: a game theoretic approach to explain the output of any machine learning model.</p>
+<p>Worked examples show SHAP on real data. Sara Robinson’s “Preventing bias in ML models, with code” explains <a href="https://sararobinson.dev/2019/03/24/preventing-bias-machine-learning.html">Country happiness using shap</a>. The <a href="https://stackoverflow.blog/2019/05/06/predicting-stack-overflow-tags-with-googles-cloud-ai/">Stackoverflow example, predicting tags, pandas keras etc</a> leverages Stack Overflow data and Google’s Cloud AI. An intro to shapely and shap is also kept at the end of the page. <a href="https://medium.com/fiddlerlabs/case-study-explaining-credit-modeling-predictions-with-shap-2a7b3f86ec12">Fiddler on shap</a> is Fiddler Labs applying SHAP to predicting loan defaults on Lending Club data.</p>
+<p>Shapash wraps SHAP and LIME in a user-friendly interface for reliable and transparent models. The <a href="https://github.com/MAIF/shapash">shapash git -</a> repo is MAIF’s; it serves as <a href="https://github.com/MAIF/shapash">a web app</a> and works on both explainers (lime and shap) <a href="https://github.com/MAIF/shapash">.</a> <a href="https://pub.towardsai.net/shapash-making-ml-models-understandable-by-everyone-8f96ad469eb3">making models understandable by everyone</a> is by Yann Golhen. <a href="https://medium.com/data-science/building-confidence-on-explainability-methods-66b9ee575514">using shapash for confidence on XAI.</a> is by francesco marini, on explaining black-box decision-making, using 3 new metrics:</p>
+<ul>
+<li>Consistency - <em>do different explainability methods give, on average, similar explanations?</em></li>
+<li>Stability - <em>for similar instances, are the explanations similar?</em></li>
+<li>Compacity - do fewer features drive the model?</li>
+</ul>
+<p>SHAP can also point at the features that fail on new data, which is Partial Shap: Which Of Your Features Are Overfitting? by Samuele Mazzanti - “Discover “ParShap”: an advanced method to detect which columns make your model underperform on new data” implemented in <a href="https://pingouin-stats.org/">pingouin</a>-stats. (<a href="https://medium.com/data-science/which-of-your-features-are-overfitting-c46d0762e769">Medium link</a>) And Shapley values have limits of their own, measured by Shap residuals in this <a href="https://medium.com/data-science/shapley-residuals-measuring-the-limitations-of-shapley-values-for-explainability-d9cdc3582522">medium</a> post.</p>
+<p>For SHAP advanced, follow these in order:</p>
+<ol type="1">
+<li><a href="https://shap.readthedocs.io/en/latest/example_notebooks/api_examples/plots/decision_plot.html">Official shap tutorial on their plots, you can never read this too many times.</a>, the decision plot page of the SHAP documentation</li>
+<li>What are shap values on kaggle - whatever you do start with this: <a href="https://www.kaggle.com/code/dansbecker/shap-values">https://www.kaggle.com/dansbecker/shap-values</a></li>
+<li>Shap values on kaggle #2 - continue with this: <a href="https://www.kaggle.com/code/dansbecker/advanced-uses-of-shap-values">https://www.kaggle.com/dansbecker/advanced-uses-of-shap-values</a></li>
+<li>How to calculate Shap values per class based on this graph</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../gitbook/assets/image (29).png" class="img-fluid figure-img"></p>
+<figcaption>SHAP values per class.</figcaption>
+</figure>
+</div>
+<p>SHAP is one way among many. “How To Explain The Prediction Of A Machine Learning Model” is <a href="https://lilianweng.github.io/lil-log/2017/08/01/how-to-explain-the-prediction-of-a-machine-learning-model.html#interpretable-models">A thorough post about the many ways of explaining a model, from regression, to bayes, to trees, forests, lime, beta, feature selection/elimination</a>. <a href="https://arxiv.org/pdf/1602.04938">Trusting models</a> is the “Why Should I Trust You?” paper behind LIME. <a href="https://becominghuman.ai/using-uncertainty-to-interpret-your-model-67a97c28fea5">Interpret using uncertainty</a> is Yoel Zeldes on how growing DNN complexity makes interpretability a new challenge, and uncertainty a way into it. <a href="https://medium.com/data-science/introduction-to-shap-with-python-d27edc23c454">Shap in Python</a> presents SHAP as the Python package for understanding and debugging models, showing how each feature contributed to an individual prediction and, aggregated, the trends across predictions.</p>
+<p>Several of the posts above also live at their original towardsdatascience addresses. Explainable methods is “Interpretable Machine Learning using SHAP - theory and applications”, by Khalil Zlaoui: <a href="https://towardsdatascience.com/interpretable-machine-learning-with-xgboost-9ec80d148d27">https://towardsdatascience.com/interpretable-machine-learning-with-xgboost-9ec80d148d27</a>. Using genetic algorithms is an adversarial explanation approach to interpreting complex machine learning predictions, by Federico Piccinini: <a href="https://towardsdatascience.com/interpreting-black-box-machine-learning-models-with-genetic-algorithms-a803bfd134cb">https://towardsdatascience.com/interpreting-black-box-machine-learning-models-with-genetic-algorithms-a803bfd134cb</a>. The Boruta (medium) post, “If you aren’t using Boruta for feature selection, you should”, by Aaron Lee: <a href="https://towardsdatascience.com/boruta-explained-the-way-i-wish-someone-explained-it-to-me-4489d70e154a">https://towardsdatascience.com/boruta-explained-the-way-i-wish-someone-explained-it-to-me-4489d70e154a</a>. Shap explained, a tool that shows how each feature affects every prediction of the model, by Vinicius Trevisan: <a href="https://towardsdatascience.com/shap-explained-the-way-i-wish-someone-explained-it-to-me-ab81cc69ef30">https://towardsdatascience.com/shap-explained-the-way-i-wish-someone-explained-it-to-me-ab81cc69ef30</a>. Part I: Explain Your Model with the SHAP Values: <a href="https://towardsdatascience.com/explain-your-model-with-the-shap-values-bc36aac4de3d">https://towardsdatascience.com/explain-your-model-with-the-shap-values-bc36aac4de3d</a>. Using shapash for confidence on XAI, open-sourced metrics to evaluate the quality of explanations: <a href="https://towardsdatascience.com/building-confidence-on-explainability-methods-66b9ee575514">https://towardsdatascience.com/building-confidence-on-explainability-methods-66b9ee575514</a>. The Shap residuals medium post, which uses bar trivia to show information missed by Shapley values, by Max Cembalest: <a href="https://towardsdatascience.com/shapley-residuals-measuring-the-limitations-of-shapley-values-for-explainability-d9cdc3582522">https://towardsdatascience.com/shapley-residuals-measuring-the-limitations-of-shapley-values-for-explainability-d9cdc3582522</a>. Shap in Python, by Vinicius Trevisan: <a href="https://towardsdatascience.com/introduction-to-shap-with-python-d27edc23c454">https://towardsdatascience.com/introduction-to-shap-with-python-d27edc23c454</a>. The ParShap tool from “Which Of Your Features Are Overfitting?” is pingouin-stats (Medium link): <a href="https://pingouin-stats.org/">https://pingouin-stats.org/</a>. Finally, the Alibi documentation survives as an archived copy: <a href="https://web.archive.org/web/2020/https://docs.seldon.io/projects/alibi">https://web.archive.org/web/2020/https://docs.seldon.io/projects/alibi</a>.</p>
+</section>
+<section id="deprecated-links" class="level2">
+<h2 class="anchored" data-anchor-id="deprecated-links">Deprecated links</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These links and images no longer work. The original wording is kept here. A same-resource copy, when one was checked, is used above.</p>
+</div>
+</div>
+<ul>
+<li>Alibi. This address no longer opens: https://docs.seldon.io/projects/alibi</li>
+<li>Official shap tutorial on their plots, you can never read this too many times.. This address no longer opens: https://slundberg.github.io/shap/notebooks/plots/decision_plot.html <a href="https://web.archive.org/web/20230209085204/https://slundberg.github.io/shap/notebooks/plots/decision_plot.html">found on archive</a></li>
+<li>Intro to shapely and shap. This address no longer opens: https://towardsdatascience.com/a-new-perspective-on-shapley-values-an-intro-to-shapley-and-shap-6f1c70161e8d?</li>
+<li>Part V: Explain Any Models with the SHAP Values — Use the KernelExplainer. This address no longer opens: https://towardsdatascience.com/explain-any-models-with-the-shap-values-use-the-kernelexplainer-79de9464897a</li>
+<li>Medium Intro to lime and shap. This address no longer opens: https://towardsdatascience.com/explain-nlp-models-with-lime-shap-5c5a9f84d59b</li>
+<li><ul>
+<li>In depth SHAP. This address no longer opens: https://towardsdatascience.com/introducing-shap-decision-plots-52ed3b4a1cba</li>
+</ul></li>
+<li>Which Of Your Features Are Overfitting? by Samuele Mazzanti - “Discover “ParShap”: an advanced method to detect which columns make your model underperform on new data” implemented in pingouin-stats. (Medium link). This address no longer opens: https://towardsdatascience.com/which-of-your-features-are-overfitting-c46d0762e769</li>
+<li>a tutorial by Hima Lakkaraju (tutorial VIDEO. This address no longer opens: https://www.chilconference.org/tutorial_T04.html <a href="https://web.archive.org/web/20210520074103/https://www.chilconference.org/tutorial_T04.html">found on archive</a></li>
+</ul>
+
+
+<div class="newsletter newsletter-in-column">
+<div class="newsletter-inner">
+<div class="newsletter-words">
+<div class="newsletter-label">
+Newsletter
+</div>
+<div class="newsletter-title">
+Everything new I write, by email
+</div>
+<div class="newsletter-line">
+New articles, news of the book and additions to the compendiums, on AI and leading the teams that build it.
+</div>
+</div>
+<div class="newsletter-sign-up">
+<form class="newsletter-form" method="post" action="https://app.kit.com/forms/10378660/subscriptions">
+<input class="newsletter-field" type="email" required="" autocomplete="email" name="email_address" placeholder="Your email address" aria-label="Your email address">
+<button class="newsletter-button" type="submit">Subscribe</button>
+</form>
+<div class="newsletter-note">
+Free. Unsubscribe at any time.
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/www\.mlcompendium\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../responsible-ai/calibration.html" class="pagination-link" aria-label="Calibration">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Calibration</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../responsible-ai/fairness-accountability-and-transparency.html" class="pagination-link" aria-label="Fairness, Accountability, and Transparency">
+        <span class="nav-page-text"><span class="chapter-title">Fairness, Accountability, and Transparency</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar"></div></div>
+<script>
+  (function () {
+    var progress = document.querySelector(".reading-progress");
+    if (!progress) return;
+    var bar = progress.querySelector(".reading-progress-bar");
+    // The bar hangs under the top bar, whatever height that has.
+    var topBar = document.getElementById("quarto-header");
+    if (topBar) topBar.appendChild(progress);
+    function update() {
+      var page = document.documentElement;
+      var scrollable = page.scrollHeight - page.clientHeight;
+      var share = scrollable > 0 ? page.scrollTop / scrollable : 0;
+      bar.style.transform = "scaleX(" + share + ")";
+    }
+    document.addEventListener("scroll", update, { passive: true });
+    update();
+  })();
+</script>
+<script>
+  // A chapter's header band (written by filters/page-header.lua at the top of
+  // the article column) is moved to sit right under the top bar, across the
+  // whole window and above the sidebar. Without this script it stays where
+  // it was written.
+  (function () {
+    var band = document.querySelector(".book-page-header");
+    var columns = document.getElementById("quarto-content");
+    if (!band || !columns) return;
+    columns.parentNode.insertBefore(band, columns);
+  })();
+</script>
+<script>
+  // The newsletter's slim line (written by filters/newsletter.lua at the top
+  // of the page's column) is moved to sit right under the top bar, across
+  // the whole window and above a chapter's header band, whichever of the
+  // two scripts runs first. Without this script it stays where it was written.
+  (function () {
+    var line = document.querySelector(".newsletter-top");
+    var columns = document.getElementById("quarto-content");
+    if (!line || !columns) return;
+    var band = columns.parentNode.querySelector(":scope > .book-page-header");
+    columns.parentNode.insertBefore(line, band || columns);
+  })();
+</script>
+<!-- The footer the author's sites share, at the bottom of every page of a
+     site that asks for it (`author-footer: true` in a site's settings; see
+     gitbook/project.py). It follows the footer of www.oricohen.com: a short
+     invitation, where to follow the author, what else of his to read, and
+     whose work this is. book.scss styles it. To add or change a link, change
+     it here; every site gets it at its next build. A book written in Quarto
+     asks for it with `book-design: author-footer: true` (manuscript/project.py). -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-lead">
+      <p class="site-footer-invitation">Building or backing something agentic? Let’s talk.</p>
+      <p class="site-footer-note">The fastest way to reach me is a message on LinkedIn or X.</p>
+    </div>
+    <div class="site-footer-columns">
+      <nav class="site-footer-column" aria-label="Follow">
+        <p class="site-footer-title">Follow</p>
+        <a href="https://www.linkedin.com/in/cohenori/">LinkedIn</a>
+        <a href="https://x.com/cohenori">X</a>
+        <a href="https://oricohen.substack.com/">Substack</a>
+        <a href="https://github.com/orico">GitHub</a>
+        <a href="https://medium.com/@cohenori">Medium</a>
+      </nav>
+      <nav class="site-footer-column" aria-label="Read">
+        <p class="site-footer-title">Read</p>
+        <a href="https://book.oricohen.com/">The AI teams book</a>
+        <a href="https://blog.oricohen.com/">Blog</a>
+        <a href="https://www.stateofgenai.com/">State of Agentic AI</a>
+        <a href="https://www.mlcompendium.com/">AI Compendium</a>
+        <a href="https://www.opscompendium.com/">Ops Compendium</a>
+        <a href="https://www.flexeegile.com/">Flexeegile</a>
+      </nav>
+    </div>
+    <p class="site-footer-legal">© <span class="site-footer-year"></span> <a href="https://www.oricohen.com/">Dr. Ori Cohen</a></p>
+  </div>
+</footer>
+<script>
+  // Writes the current year into the footer's last line. On a site that
+  // has a footer line of its own (Quarto's page footer, a book's rights
+  // notice), this footer moves above that line, which then is the last
+  // line; book.scss hides this footer's own last line there.
+  (function () {
+    var year = document.querySelector(".site-footer-year");
+    if (year) year.textContent = new Date().getFullYear();
+    var footer = document.querySelector(".site-footer");
+    var sitesOwnLine = document.querySelector("footer.footer");
+    if (footer && sitesOwnLine) sitesOwnLine.before(footer);
+  })();
+</script>
+
+
+
+
+</body></html>
